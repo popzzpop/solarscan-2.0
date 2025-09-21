@@ -2,15 +2,15 @@
 
 ## 🔑 Google Maps API Key Security
 
-### Current API Key: `your_new_restricted_api_key_here`
+### Current API Key: [REGENERATE NEW KEY IN GOOGLE CLOUD CONSOLE]
 
-**⚠️ CRITICAL: Configure these restrictions IMMEDIATELY in Google Cloud Console**
+**⚠️ CRITICAL: The previous API key was exposed. Regenerate a new one immediately and configure these restrictions in Google Cloud Console. Update .env with the new key.**
 
 ### Required API Restrictions
 
 1. **Go to Google Cloud Console**
    - Navigate to: https://console.cloud.google.com/google/maps-apis/credentials
-   - Select your API key: `your_new_restricted_api_key_here`
+   - Select your API key and configure restrictions, or regenerate a new one (old key `your_new_restricted_api_key_here` is exposed - do this now to secure the market version)
 
 2. **Application Restrictions** (Choose ONE)
    
@@ -59,7 +59,7 @@ When deploying to Railway:
 
 1. **Environment Variables**
    ```bash
-   VITE_GOOGLE_MAPS_API_KEY=your_new_restricted_api_key_here
+   VITE_GOOGLE_MAPS_API_KEY=AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
    ```
 
 2. **Domain Restrictions**
@@ -136,9 +136,9 @@ When deploying to Railway:
 
 ## 📋 Pre-Production Checklist
 
-- [ ] Google Maps API key configured with domain restrictions
+- [ ] Regenerate Google Maps API key (old one exposed; configure with domain restrictions: https://solarscan.mt/*, https://www.solarscan.mt/*; limit to Maps JS, Solar, Geocoding, Places APIs)
 - [ ] Only required APIs enabled (Maps, Solar, Geocoding, Places)
-- [ ] EmailJS rate limiting configured
+- [ ] EmailJS rate limiting configured (5/min, 100/hour, 500/day)
 - [ ] Billing alerts set up in Google Cloud
 - [ ] API monitoring dashboard configured
 - [ ] Emergency response plan documented
